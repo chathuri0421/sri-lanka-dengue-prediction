@@ -2,13 +2,15 @@
 
 A machine learning project to predict weekly dengue cases by area in Sri Lanka.
 
-**Status:** in progress. The data, model and application are done and run locally; the data card is still to come.
+**Status:** in progress. The data, model and application are done and run locally.
 
 ## Goal
 
 Predict dengue cases in each area two weeks ahead, using recent cases, season and weather, and make the predictions available through a simple application.
 
 ## Data
+
+**Dataset:** [dengue_weather.csv](https://github.com/chathuri0421/sri-lanka-dengue-prediction/blob/main/data/processed/dengue_weather.csv), described in the [data card](DATA_CARD.md).
 
 The starting data is `srilanka_weekly_data` from the R package [denguedatahub](https://cran.r-project.org/package=denguedatahub) 4.1.0 by Thiyanga S. Talagala (GPL-3). The package credits the Weekly Epidemiological Reports of the Epidemiology Unit, Ministry of Health, Sri Lanka.
 
@@ -76,13 +78,6 @@ Then open http://localhost:8501. The data and trained model are included. To reb
 .venv/bin/python src/train_final.py
 ```
 
-## Planned work
+## Licence
 
-- [x] Clean the dengue data
-- [x] Add weather data
-- [ ] Publish the final dataset with a data card
-- [x] Train baselines
-- [x] Train and tune an ensemble model
-- [x] Build and run the application locally
-
-The dataset link will be added once it is published.
+GPL-3, matching the source dengue data. See [LICENSE](LICENSE).
