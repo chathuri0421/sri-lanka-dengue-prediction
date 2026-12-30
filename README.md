@@ -2,7 +2,7 @@
 
 A machine learning project to predict weekly dengue cases by area in Sri Lanka.
 
-**Status:** in progress. Data, baselines and the main model are done; the application is still to come.
+**Status:** in progress. The data, model and application are done and run locally; the data card is still to come.
 
 ## Goal
 
@@ -47,6 +47,14 @@ MAE is the average error in cases per area per week. On the test years LightGBM'
 
 Limitations: it under-predicts the busiest weeks by 6.0% on average, linear regression is slightly better in 10 of 26 areas, and records flagged as suspect are not scored.
 
+## Application
+
+A Streamlit app. Choose an area, optionally edit its last four weeks of cases and weather, and it shows the expected cases two weeks ahead, a risk level, the typical error for that area and a chart.
+
+The risk level compares the forecast with the area's own past weeks: Low is below 50.0% of them, Moderate is 50.0% or more, Elevated is 75.0% or more, and High is 90.0% or more. This is a project definition, not an official threshold.
+
+The app's model uses the tuned settings refitted on all weeks to 12/19/25. The test scores above come from a model that saw nothing after 2023.
+
 ## Run it
 
 On macOS, LightGBM also needs `brew install libomp`.
@@ -54,11 +62,18 @@ On macOS, LightGBM also needs `brew install libomp`.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+.venv/bin/streamlit run app.py
+```
+
+Then open http://localhost:8501. The data and trained model are included. To rebuild them:
+
+```bash
 .venv/bin/python src/clean_dengue.py
 .venv/bin/python src/fetch_weather.py
 .venv/bin/python src/train_baseline.py
 .venv/bin/python src/tune_model.py 60
 .venv/bin/python src/evaluate_test.py
+.venv/bin/python src/train_final.py
 ```
 
 ## Planned work
@@ -68,6 +83,6 @@ python3 -m venv .venv
 - [ ] Publish the final dataset with a data card
 - [x] Train baselines
 - [x] Train and tune an ensemble model
-- [ ] Build and run the application locally
+- [x] Build and run the application locally
 
 The dataset link will be added once it is published.
