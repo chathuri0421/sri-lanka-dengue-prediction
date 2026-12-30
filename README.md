@@ -2,7 +2,7 @@
 
 A machine learning project to predict weekly dengue cases by area in Sri Lanka.
 
-**Status:** in progress. The data, model and application are done and run locally.
+**Status:** complete. The application runs locally.
 
 ## Goal
 
