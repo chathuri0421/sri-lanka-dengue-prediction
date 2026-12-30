@@ -30,7 +30,9 @@ def build(df):
     by_area = df.groupby("area")
     cases = by_area["cases"]
     out = df[["area", "week_start"]].copy()
-    out["target_week"] = by_area["week_start"].shift(-HORIZON)
+    # The newest weeks have no later row yet, so count forward from the week itself.
+    out["target_week"] = by_area["week_start"].shift(-HORIZON).fillna(
+        df["week_start"] + pd.Timedelta(weeks=HORIZON))
     out["target"] = cases.shift(-HORIZON)
 
     out["cases_now"] = df["cases"]
