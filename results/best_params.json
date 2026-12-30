@@ -1,0 +1,11 @@
+{
+  "target_mode": "change",
+  "objective": "regression_l1",
+  "n_estimators": 320,
+  "learning_rate": 0.03816398414966399,
+  "num_leaves": 36,
+  "min_child_samples": 29,
+  "subsample": 0.8966295662570513,
+  "colsample_bytree": 0.5639771030553861,
+  "reg_lambda": 0.08826040151599378
+}
