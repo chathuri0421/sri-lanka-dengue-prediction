@@ -29,7 +29,7 @@ Weekly rainfall, temperature and humidity come from [NASA POWER](https://power.l
 | `repeated_week` | 104 | At least 90.0% of areas repeat the previous week's count |
 | `unlikely_zero` | 86 | A zero in an area whose usual level is 10 or more cases a week |
 
-These rules are judgement calls and the counts have not been checked against the original reports.
+These rules are judgement calls. Yearly totals are lower than published ones; see the limitations in the [data card](DATA_CARD.md).
 
 ## Model
 

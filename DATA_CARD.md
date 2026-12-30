@@ -45,7 +45,8 @@ Two area names were corrected ("Kalmune" to "Kalmunai", "NuwaraEliya" to "Nuwara
 
 ## Known limitations
 
-- The counts have not been checked against the original Epidemiology Unit reports.
+- Counts are lower than published yearly totals: 76.4% of the total in 2009, 76.0% in 2011, 63.8% in 2016 and 93.9% in 2017 ([Tissera et al., 2020](https://wwwnc.cdc.gov/eid/article/26/4/19-0435_article)). Late reporting is a likely reason. The 2017 peak week agrees.
+- Individual weeks have not been checked against the original Epidemiology Unit reports.
 - The flags are judgement calls. Some real values may be flagged and some errors missed.
 - These are reported cases, not all infections. Reporting may differ between areas and years, and zeros are much more common before 2010.
 - Counts are not adjusted for population, so they do not show which area has the highest risk per person.
