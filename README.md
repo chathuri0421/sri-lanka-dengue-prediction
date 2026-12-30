@@ -2,7 +2,7 @@
 
 A machine learning project to predict weekly dengue cases by area in Sri Lanka.
 
-**Status:** in progress. Data cleaning, weather and baselines are done; the main model and the application are still to come.
+**Status:** in progress. Data, baselines and the main model are done; the application is still to come.
 
 ## Goal
 
@@ -29,16 +29,27 @@ Weekly rainfall, temperature and humidity come from [NASA POWER](https://power.l
 
 These rules are judgement calls and the counts have not been checked against the original reports.
 
-## Baselines
+## Model
 
-Scored on 2023 only. The 2024-2025 test period is held back for the final model.
+The main model is LightGBM. It predicts the change from the current level of cases, on a log scale, using an absolute-error objective.
 
-| Baseline | Mean absolute error | RMSE | R2 |
-|---|---|---|---|
-| Same as this week | 21.50 | 48.93 | 0.655 |
-| Linear regression | 21.55 | 49.51 | 0.646 |
+- **Tuning:** 60 Optuna trials, scored on 2019, 2020, 2021 and 2022, each trained only on earlier weeks.
+- **Check:** 2023, not used to choose settings.
+- **Test:** 2024-2025 (2,626 area-weeks), scored once after the settings were fixed.
+
+| Model | 2023 MAE | Test MAE | Test RMSE | Test R2 |
+|---|---|---|---|---|
+| Same as this week | 21.50 | 10.98 | 21.10 | 0.878 |
+| Linear regression | 21.55 | 9.80 | 20.34 | 0.886 |
+| LightGBM, tuned | 20.86 | 9.08 | 16.91 | 0.921 |
+
+MAE is the average error in cases per area per week. On the test years LightGBM's error is 17.3% lower than assuming no change and 7.4% lower than linear regression. In 2023 the gain over no change was only 3.0%.
+
+Limitations: it under-predicts the busiest weeks by 6.0% on average, linear regression is slightly better in 10 of 26 areas, and records flagged as suspect are not scored.
 
 ## Run it
+
+On macOS, LightGBM also needs `brew install libomp`.
 
 ```bash
 python3 -m venv .venv
@@ -46,6 +57,8 @@ python3 -m venv .venv
 .venv/bin/python src/clean_dengue.py
 .venv/bin/python src/fetch_weather.py
 .venv/bin/python src/train_baseline.py
+.venv/bin/python src/tune_model.py 60
+.venv/bin/python src/evaluate_test.py
 ```
 
 ## Planned work
@@ -54,7 +67,7 @@ python3 -m venv .venv
 - [x] Add weather data
 - [ ] Publish the final dataset with a data card
 - [x] Train baselines
-- [ ] Train and tune an ensemble model
+- [x] Train and tune an ensemble model
 - [ ] Build and run the application locally
 
 The dataset link will be added once it is published.

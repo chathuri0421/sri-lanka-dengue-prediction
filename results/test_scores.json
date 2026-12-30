@@ -1,0 +1,46 @@
+{
+  "rows": 2626,
+  "test": {
+    "same_as_this_week": {
+      "MAE": 10.98095963442498,
+      "RMSE": 21.098607129727526,
+      "R2": 0.8775349700803851
+    },
+    "linear_regression": {
+      "MAE": 9.803532400233976,
+      "RMSE": 20.340597934608912,
+      "R2": 0.8861764955006648
+    },
+    "lightgbm_tuned": {
+      "MAE": 9.081530051752026,
+      "RMSE": 16.908038419741843,
+      "R2": 0.9213514039952058
+    }
+  },
+  "mae_gain_over_same_as_this_week_95pct": [
+    0.7931199812084243,
+    3.3677537394576222
+  ],
+  "mae_by_year": {
+    "2024": {
+      "same_as_this_week": 11.962,
+      "linear_regression": 10.312,
+      "lightgbm_tuned": 9.079
+    },
+    "2025": {
+      "same_as_this_week": 9.94,
+      "linear_regression": 9.263,
+      "lightgbm_tuned": 9.084
+    }
+  },
+  "areas_better_than_same_as_this_week": 26,
+  "busiest_10pct": {
+    "mean_actual": 180.18867924528303,
+    "mean_predicted": 169.4475968375932,
+    "mae": {
+      "same_as_this_week": 37.90440251572327,
+      "linear_regression": 37.83311956642522,
+      "lightgbm_tuned": 31.589634065163136
+    }
+  }
+}
