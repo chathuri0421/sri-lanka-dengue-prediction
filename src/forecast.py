@@ -8,8 +8,6 @@ import pandas as pd
 from features import CATEGORICAL, NUMERIC, ROOT, build
 
 EDITABLE = ["cases", "rain_mm", "temp_c", "humidity_pct"]
-# Share of the area's past weeks that were below the forecast.
-RISK_LEVELS = [(90, "High"), (75, "Elevated"), (50, "Moderate"), (0, "Low")]
 
 
 def load_model():
@@ -33,6 +31,16 @@ def forecast(booster, meta, data, area, recent):
 
 def risk_level(predicted, history):
     """Compare with the area's own past weeks. A project definition, not an official one."""
-    share_below = float((history.dropna() < predicted).mean() * 100)
-    level = next(name for floor, name in RISK_LEVELS if share_below >= floor)
+    past_weeks = history.dropna()
+    # Percentage of past weeks that had fewer cases than the forecast.
+    share_below = float((past_weeks < predicted).mean() * 100)
+
+    if share_below >= 90:
+        level = "High"
+    elif share_below >= 75:
+        level = "Elevated"
+    elif share_below >= 50:
+        level = "Moderate"
+    else:
+        level = "Low"
     return level, share_below
